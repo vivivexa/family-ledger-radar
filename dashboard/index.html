@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Family Ledger — token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+<div>
+<h1>Family Ledger</h1>
+<p class="sub">Pre-token protocols worth farming — and what to do about each</p>
+</div><div class="snap" id="snapline"></div></header><p class="frm" id="formula"></p>
+<section class="kpis" id="kpis"></section>
+<div class="acc" id="accounting"></div>
+<div class="intg" id="integrity"></div>
+<section class="evd">
+<div class="eg">
+<div class="ec">
+<h2>Value if it launches — held-out miss by term</h2>
+<table class="et" id="valueEvidence"></table>
+<p class="en" id="valueNote"></p>
+</div>
+<div class="ec">
+<h2>Token odds — Brier by term (lower is better)</h2>
+<table class="et" id="oddsEvidence"></table>
+<p class="en" id="oddsNote"></p>
+</div>
+</div>
+<p class="hon" id="honesty"></p>
+</section>
+<div class="ctrl">
+<div class="tabs" id="laneTabs" role="tablist"></div>
+<label class="ctl">Search <input id="search" type="search" placeholder="name or slug"></label>
+<label class="ctl">Category <select id="catSelect"></select></label>
+<label class="ctl">Chain <select id="chainSelect"></select></label>
+<button id="reset">Reset</button>
+<label class="ctl">Plan size <select id="planSize"><option value="pct" selected>0.02% of TVL</option>
+<option value="1000">$1,000</option>
+<option value="3000">$3,000</option>
+<option value="10000">$10,000</option>
+<option value="30000">$30,000</option>
+</select></label><label class="ctl">Drop share <input id="dropShare" type="range" min="1" max="25" step="0.5" value="7"> <span id="dropShareVal">7%</span></label>
+<label class="ctl">Horizon <input id="weeks" type="range" min="4" max="26" step="1" value="12"> <span id="weeksVal">12 wk</span></label>
+<button id="dlCsv">CSV</button>
+<button id="dlJson">JSON</button>
+</div>
+<p class="snote" id="scenote"></p>
+<p class="show" id="showing"></p>
+<main id="boardView">
+<div class="tw">
+<table id="board">
+<thead><tr id="boardHead"></tr></thead>
+<tbody id="boardBody"></tbody>
+</table>
+</div>
+</main>
+<section id="detailView" hidden>
+<button id="back">← Back to board</button>
+<div id="detail"></div>
+</section>
+<footer>
+<h2>How to read</h2>
+<p><strong>Implied = value if it launches × token odds.</strong> Value: log-linear fit on 94 priced peers — log cap = a + b·ln TVL + c·ln(1+chains) + category ridge (mean residual × n/(n+16), clamp ×0.4–×2.5). Odds: logistic fit on 758 (category logit prior 8; family logit, stem rate prior 4; age ln(1+days)−6; clipped growth). Rank by implied desc (slug asc tiebreak); rank ranges bootstrap P10–P90 (200 refits, odds held). Shown P25–P75/P10–P90 are implied ranges (LOO value range × odds).</p>
+<p><strong>Keep rule:</strong> a term stays only if it improves on both keep splits — value: median miss falls on LOO + WF70, mean |log error| not rising; odds: Brier falls on 5-fold CV (fold = slug byte sum mod 5) + WF70. WF50 shown for every term.</p>
+<p><strong>Farm maths.</strong> Drop = implied × share × deposit/(TVL+deposit). Fees = tx × gas (cheapest listed chain) ($6.00 Ethereum, $0.35 L2/major, $1.20 other); tx = setup 2 + core 3 + 1/week + claim 1. Benchmark: 4% T-bill. FARM = net above benchmark and ≥$25/h; MARGINAL = net above zero; SKIP = fees at/above drop. Exit: withdraw below TVL×(1−max(10%, min(|7d|, 90%))). Plans use the default (0.02% TVL, 7%, 12 wk); controls recompute live.</p>
+<p><strong>Language.</strong> “Records no token” = no CoinGecko id and no symbol in the snapshot — not proof none exists. Set-aside rows (wrapped/staked/bridged/versioned/exchange-prefixed, six set-aside categories) are never ranked. Ages * are undated = 365 days. Model refits from the snapshot every run.</p>
+</footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
